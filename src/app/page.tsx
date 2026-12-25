@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { GroupPanels } from '@/components/home/GroupPanels'
 import { Journey } from '@/components/home/Journey'
+import { TeamButton } from '@/components/home/TeamButton'
 import { Rise } from '@/components/Rise'
 import { careerBySlug } from '@/data/careers'
 
@@ -18,6 +19,7 @@ export default function Home() {
       <section className="overflow-hidden rounded-b-[2.5rem] bg-lavender lg:rounded-b-[4rem]">
         <div className="wrap grid items-center gap-6 pb-12 pt-10 lg:min-h-[calc(100svh-72px)] lg:grid-cols-[1fr_1.12fr] lg:gap-0 lg:py-8">
           <div className="relative z-10">
+            <p className="mb-4 text-lg font-bold text-purple-ink">La bàn tính cách – FIND YOURSELF</p>
             <h1 className="text-[clamp(2.5rem,4.9vw,4.6rem)]">Đã bao giờ bạn thực sự hiểu chính mình?</h1>
             <p className="mt-6 max-w-[46ch] text-lg leading-relaxed text-navy/80">
               Trả lời 40 tình huống đời thường, nhận chiếc la bàn tính cách của riêng bạn và bắt đầu vẽ con đường đi tới ước mơ.
@@ -25,6 +27,7 @@ export default function Home() {
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
               <Link href="/trac-nghiem" className="btn btn-main px-8 text-lg">Bắt đầu khám phá <ArrowRight size={20} /></Link>
               <Link href="/kham-pha-mbti" className="link">Xem 16 nhóm tính cách</Link>
+              <TeamButton />
             </div>
           </div>
           <Image src="/img/hero.webp" alt="Bốn bạn học sinh đứng trên một chiếc la bàn khổng lồ, mỗi bạn ở một màu khác nhau" width={1500} height={1116} priority sizes="(min-width:1024px) 720px, 100vw"
