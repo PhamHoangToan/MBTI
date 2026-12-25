@@ -1,0 +1,60 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-lavender: #e9e5ff;
+  --color-mint: #b9e7df;
+  --color-sun: #ffe3a8;
+  --color-cream: #f8f7f2;
+  --color-navy: #25263a;
+  --color-purple: #7565c9;
+  /* Sắc đậm cho chữ trên nền màu, đủ tương phản AA */
+  --color-purple-ink: #5244a8;
+  --color-navy-soft: #55566e;
+  --font-sans: var(--font-be), system-ui, sans-serif;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+  body { @apply bg-cream text-navy font-sans antialiased; }
+  h1, h2, h3 { text-wrap: balance; letter-spacing: -0.025em; }
+  h1, h2 { @apply font-extrabold leading-[1.12]; }
+  h3 { @apply font-bold leading-snug; }
+  p { text-wrap: pretty; }
+  button, select, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-purple); outline-offset: 3px; }
+  .on-navy :focus-visible { outline-color: var(--color-sun); }
+  ::selection { background: var(--color-sun); color: var(--color-navy); }
+}
+
+@utility wrap { width: 100%; max-width: 78rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
+@utility title-xl { font-size: clamp(2.5rem, 5.6vw, 4.75rem); }
+@utility title-lg { font-size: clamp(2rem, 4vw, 3.25rem); }
+
+@layer components {
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-center font-semibold transition duration-200; }
+  .btn:not(:disabled):active { transform: scale(0.97); }
+  .btn-main { @apply bg-purple text-white hover:bg-purple-ink disabled:bg-navy/12 disabled:text-navy/55; }
+  .btn-dark { @apply bg-navy text-cream hover:bg-purple-ink; }
+  .btn-line { @apply border-2 border-current/25 hover:border-current; }
+  .btn-sun { @apply bg-sun text-navy hover:bg-white disabled:opacity-50; }
+  .link { @apply inline-flex items-center gap-1.5 font-semibold underline decoration-2 underline-offset-4 decoration-current/30 transition hover:decoration-current; }
+  .field { @apply w-full rounded-2xl border-2 border-navy/20 bg-white px-4 py-3 text-navy placeholder:text-navy/50 transition focus:border-purple focus:outline-none focus:ring-4 focus:ring-purple/20; }
+  select.field { appearance: none; padding-right: 3rem; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%2325263A' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 7.5 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 1rem center; }
+}
+
+.float { animation: float 7s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-14px); } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .float { animation: none; }
+  * { transition-duration: 0.01ms !important; }
+}
+
+/* Ẩn chân trang khi đang trả lời câu hỏi để không xao nhãng */
+main:has([data-immersive]) + footer { display: none; }
+
+dialog::backdrop { background: rgb(37 38 58 / 0.6); backdrop-filter: blur(4px); }
+dialog[open] { animation: rise 0.35s var(--ease-out-soft); }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
