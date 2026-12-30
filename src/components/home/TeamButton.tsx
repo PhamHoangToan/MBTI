@@ -6,6 +6,7 @@ const MEMBERS = [
   ['Nguyễn Trần Thanh Phúc', 'GVCN188'],
   ['Bùi Thị Khuyên', 'GV1618'],
   ['Nguyễn Kim Khoa', 'GV1063'],
+  ['Lê Thảo Linh', 'GV1517'],
 ]
 
 export function TeamButton() {
